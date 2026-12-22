@@ -1,0 +1,1 @@
+DROP TABLE IF EXISTS {{ params.schema }}."{{ params.table }}{{ data_interval_start.format('YYYY-MM-DD') }}"

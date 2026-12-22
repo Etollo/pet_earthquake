@@ -208,3 +208,22 @@ __marimo__/
 
 # MinIO secrets
 credentials.json
+
+# Project
+data/
+logs/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local runtime data and DB volumes (must not be committed)
+infra/minio/minio-data/
+infra/metabase/metabase-data/
+infra/postgres-dwh/dwh-db-volume/
+infra/postgres-meta/postgres-db-volume/
+infra/spark/data/
+infra/spark/jars/
+infra/airflow/logs/

@@ -1,0 +1,9 @@
+logs/
+dags/
+config/
+plugins/
+**/__pycache__/
+**/*.pyc
+.DS_Store
+.env
+credentials.json
