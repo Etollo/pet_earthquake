@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1140" viewBox="0 0 1600 1140">
+<defs>
+<marker id="arrow-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/></marker>
+<marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/></marker>
+<marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#ea580c"/></marker>
+<marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7c3aed"/></marker>
+<marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#059669"/></marker>
+<marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0d9488"/></marker>
+<marker id="arrow-yellow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#a16207"/></marker>
+</defs>
+<rect x="0" y="0" width="1600" height="1140" fill="#f8fafc"/>
+<text x="40" y="48" style="font-size:30px;font-weight:700;fill:#0f172a;text-anchor:start;">Схема взаимодействия сервисов Docker Compose</text>
+<text x="40" y="78" style="font-size:16px;font-weight:400;fill:#475569;text-anchor:start;">pet_earthquake  •  CeleryExecutor + Spark standalone + MinIO + DWH PostgreSQL</text>
+<rect x="30" y="120" width="1540" height="980" rx="26" fill="#ffffff" stroke="#94a3b8" stroke-width="1.8"/>
+<text x="55" y="151" style="font-size:18px;font-weight:700;fill:#334155;text-anchor:start;">сеть default (docker compose)</text>
+<rect x="60" y="170" width="540" height="405" rx="20" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.8"/>
+<text x="80" y="200" style="font-size:18px;font-weight:700;fill:#1e293b;text-anchor:start;">Airflow 2.11.1 + Spark 3.5.6 (CeleryExecutor)</text>
+<rect x="85" y="225" width="230" height="85" rx="14" fill="#ffffff" stroke="#60a5fa" stroke-width="1.6"/>
+<text x="200.0" y="255.0" style="font-size:17px;font-weight:700;fill:#0f172a;text-anchor:middle;">airflow-webserver</text>
+<text x="200.0" y="282.0" style="font-size:13px;font-weight:400;fill:#475569;text-anchor:middle;">host :8080 → 8080</text>
+<text x="200.0" y="299.0" style="font-size:13px;font-weight:400;fill:#475569;text-anchor:middle;">Web UI / API</text>
+<rect x="345" y="225" width="230" height="85" rx="14" fill="#ffffff" stroke="#60a5fa" stroke-width="1.6"/>
+<text x="460.0" y="255.0" style="font-size:17px;font-weight:700;fill:#0f172a;text-anchor:middle;">airflow-scheduler</text>
+<text x="460.0" y="282.0" style="font-size:13px;font-weight:400;fill:#475569;text-anchor:middle;">планирование DAG</text>
+<text x="460.0" y="299.0" style="font-size:13px;font-weight:400;fill:#475569;text-anchor:middle;">очередь задач</text>
+<rect x="85" y="340" width="230" height="95" rx="14" fill="#ffffff" stroke="#60a5fa" stroke-width="1.6"/>
+<text x="200.0" y="375.0" style="font-size:17px;font-weight:700;fill:#0f172a;text-anchor:middle;">airflow-worker</text>
+<text x="200.0" y="402.0" style="font-size:13px;font-weight:400;fill:#475569;text-anchor:middle;">выполнение задач</text>
+<text x="200.0" y="419.0" style="font-size:13px;font-weight:400;fill:#475569;text-anchor:middle;">spark-submit</text>
+<rect x="345" y="340" width="230" height="85" rx="14" fill="#ffffff" stroke="#60a5fa" stroke-width="1.6"/>
+<text x="460.0" y="378.5" style="font-size:17px;font-weight:700;fill:#0f172a;text-anchor:middle;">airflow-triggerer</text>
+<text x="460.0" y="405.5" style="font-size:13px;font-weight:400;fill:#475569;text-anchor:middle;">асинхронные триггеры</text>
+<rect x="85" y="465" width="490" height="75" rx="14" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.6"/>
+<text x="330.0" y="498.0" style="font-size:15px;font-weight:700;fill:#0f172a;text-anchor:middle;">airflow-init</text>
+<text x="330.0" y="524.0" style="font-size:12px;font-weight:400;fill:#475569;text-anchor:middle;">one-shot: миграции БД + connection spark_default → Exited (0)</text>
+<text x="85" y="562" style="font-size:11px;font-weight:400;fill:#64748b;text-anchor:start;">bind: dags, logs, plugins, spark/jobs, spark-defaults.conf</text>
+<rect x="1005" y="165" width="520" height="420" rx="20" fill="#faf5ff" stroke="#a855f7" stroke-width="1.8" stroke-dasharray="9 6"/>
+<text x="1025" y="195" style="font-size:16px;font-weight:700;fill:#581c87;text-anchor:start;">Spark 3.5.6 (standalone)  •  default + spark-network</text>
+<rect x="1040" y="225" width="180" height="115" rx="14" fill="#ffffff" stroke="#a855f7" stroke-width="1.6"/>
+<text x="1130.0" y="270.0" style="font-size:17px;font-weight:700;fill:#0f172a;text-anchor:middle;">spark-master</text>
+<text x="1130.0" y="297.0" style="font-size:13px;font-weight:400;fill:#475569;text-anchor:middle;">RPC :7077</text>
+<text x="1130.0" y="314.0" style="font-size:13px;font-weight:400;fill:#475569;text-anchor:middle;">UI :8081</text>
+<rect x="1270" y="225" width="180" height="115" rx="14" fill="#ffffff" stroke="#a855f7" stroke-width="1.6"/>
+<text x="1360.0" y="270.0" style="font-size:17px;font-weight:700;fill:#0f172a;text-anchor:middle;">spark-worker</text>
+<text x="1360.0" y="297.0" style="font-size:13px;font-weight:400;fill:#475569;text-anchor:middle;">UI :8082</text>
+<text x="1360.0" y="314.0" style="font-size:13px;font-weight:400;fill:#475569;text-anchor:middle;">2 cores / 2 GiB</text>
+<text x="1040" y="382" style="font-size:12px;font-weight:400;fill:#6b21a8;text-anchor:start;">driver: spark-submit в Airflow (client mode)</text>
+<text x="1040" y="403" style="font-size:12px;font-weight:400;fill:#6b21a8;text-anchor:start;">executors: процессы в spark-worker</text>
+<text x="1040" y="424" style="font-size:12px;font-weight:400;fill:#6b21a8;text-anchor:start;">jars: Kafka, Iceberg, S3A</text>
+<text x="1040" y="445" style="font-size:11px;font-weight:400;fill:#7e22ce;text-anchor:start;">bind: spark-defaults.conf, spark/jobs</text>
+<rect x="60" y="620" width="240" height="130" rx="14" fill="#ecfdf5" stroke="#34d399" stroke-width="1.6"/>
+<text x="180.0" y="672.5" style="font-size:17px;font-weight:700;fill:#0f172a;text-anchor:middle;">postgres</text>
+<text x="180.0" y="699.5" style="font-size:13px;font-weight:400;fill:#475569;text-anchor:middle;">Airflow metadata</text>
+<text x="180.0" y="716.5" style="font-size:13px;font-weight:400;fill:#475569;text-anchor:middle;">Celery result backend</text>
+<rect x="330" y="620" width="240" height="120" rx="14" fill="#fff7ed" stroke="#fb923c" stroke-width="1.6"/>
+<text x="450.0" y="667.5" style="font-size:17px;font-weight:700;fill:#0f172a;text-anchor:middle;">redis</text>
+<text x="450.0" y="694.5" style="font-size:13px;font-weight:400;fill:#475569;text-anchor:middle;">Celery broker</text>
+<text x="450.0" y="711.5" style="font-size:13px;font-weight:400;fill:#475569;text-anchor:middle;">очередь задач</text>
+<rect x="620" y="620" width="240" height="130" rx="14" fill="#ecfdf5" stroke="#10b981" stroke-width="1.6"/>
+<text x="740.0" y="672.5" style="font-size:17px;font-weight:700;fill:#0f172a;text-anchor:middle;">dwh-postgres</text>
+<text x="740.0" y="699.5" style="font-size:13px;font-weight:400;fill:#475569;text-anchor:middle;">DWH :5433 → 5432</text>
+<text x="740.0" y="716.5" style="font-size:13px;font-weight:400;fill:#475569;text-anchor:middle;">база dwh</text>
+<rect x="1020" y="620" width="220" height="130" rx="14" fill="#fefce8" stroke="#eab308" stroke-width="1.6"/>
+<text x="1130.0" y="665.5" style="font-size:17px;font-weight:700;fill:#0f172a;text-anchor:middle;">minio</text>
+<text x="1130.0" y="691.5" style="font-size:12px;font-weight:400;fill:#475569;text-anchor:middle;">S3 API :9000</text>
+<text x="1130.0" y="707.5" style="font-size:12px;font-weight:400;fill:#475569;text-anchor:middle;">Console :9001</text>
+<text x="1130.0" y="723.5" style="font-size:12px;font-weight:400;fill:#475569;text-anchor:middle;">bucket earthquake</text>
+<rect x="1270" y="620" width="220" height="130" rx="14" fill="#fff1f2" stroke="#fb7185" stroke-width="1.6"/>
+<text x="1380.0" y="672.5" style="font-size:17px;font-weight:700;fill:#0f172a;text-anchor:middle;">jupyter</text>
+<text x="1380.0" y="699.5" style="font-size:13px;font-weight:400;fill:#475569;text-anchor:middle;">host :8888</text>
+<text x="1380.0" y="716.5" style="font-size:13px;font-weight:400;fill:#475569;text-anchor:middle;">JupyterLab + PySpark</text>
+<rect x="620" y="800" width="240" height="120" rx="14" fill="#f0fdfa" stroke="#14b8a6" stroke-width="1.6"/>
+<text x="740.0" y="847.5" style="font-size:17px;font-weight:700;fill:#0f172a;text-anchor:middle;">metabase</text>
+<text x="740.0" y="874.5" style="font-size:13px;font-weight:400;fill:#475569;text-anchor:middle;">BI :3000</text>
+<text x="740.0" y="891.5" style="font-size:13px;font-weight:400;fill:#475569;text-anchor:middle;">app DB: файл в томе</text>
+<path d="M 190 575 L 190 620" fill="none" stroke="#475569" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-gray)"/>
+<text x="200" y="604" style="font-size:11px;font-weight:400;fill:#334155;text-anchor:middle;paint-order:stroke;stroke:#ffffff;stroke-width:6px;stroke-linejoin:round;">metadata DB</text>
+<text x="200" y="618" style="font-size:11px;font-weight:400;fill:#334155;text-anchor:middle;paint-order:stroke;stroke:#ffffff;stroke-width:6px;stroke-linejoin:round;">results</text>
+<path d="M 450 575 L 450 620" fill="none" stroke="#ea580c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-orange)"/>
+<text x="462" y="604" style="font-size:11px;font-weight:400;fill:#334155;text-anchor:middle;paint-order:stroke;stroke:#ffffff;stroke-width:6px;stroke-linejoin:round;">Celery broker</text>
+<text x="462" y="618" style="font-size:11px;font-weight:400;fill:#334155;text-anchor:middle;paint-order:stroke;stroke:#ffffff;stroke-width:6px;stroke-linejoin:round;">queue</text>
+<path d="M 600 520 L 740 520 L 740 620" fill="none" stroke="#059669" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-green)"/>
+<text x="752" y="552" style="font-size:11px;font-weight:400;fill:#334155;text-anchor:start;paint-order:stroke;stroke:#ffffff;stroke-width:6px;stroke-linejoin:round;">SQL / DuckDB</text>
+<text x="752" y="566" style="font-size:11px;font-weight:400;fill:#334155;text-anchor:start;paint-order:stroke;stroke:#ffffff;stroke-width:6px;stroke-linejoin:round;">чтение и запись</text>
+<path d="M 560 575 L 560 790 L 1130 790 L 1130 750" fill="none" stroke="#059669" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-green)"/>
+<text x="860" y="782" style="font-size:11px;font-weight:400;fill:#334155;text-anchor:middle;paint-order:stroke;stroke:#ffffff;stroke-width:6px;stroke-linejoin:round;">DuckDB: s3://earthquake → MinIO</text>
+<path d="M 600 380 L 800 380 L 800 282 L 1040 282" fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-purple)"/>
+<text x="815" y="266" style="font-size:11px;font-weight:400;fill:#334155;text-anchor:start;paint-order:stroke;stroke:#ffffff;stroke-width:6px;stroke-linejoin:round;">SparkSubmit</text>
+<text x="815" y="280" style="font-size:11px;font-weight:400;fill:#334155;text-anchor:start;paint-order:stroke;stroke:#ffffff;stroke-width:6px;stroke-linejoin:round;">spark://spark-master:7077</text>
+<path d="M 1270 270 L 1220 270" fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-purple)"/>
+<text x="1226" y="258" style="font-size:10px;font-weight:400;fill:#334155;text-anchor:middle;paint-order:stroke;stroke:#ffffff;stroke-width:6px;stroke-linejoin:round;">register</text>
+<path d="M 1130 585 L 1130 620" fill="none" stroke="#059669" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-green)"/>
+<text x="1142" y="607" style="font-size:11px;font-weight:400;fill:#334155;text-anchor:start;paint-order:stroke;stroke:#ffffff;stroke-width:6px;stroke-linejoin:round;">executors: S3A</text>
+<path d="M 1380 620 L 1380 585" fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-purple)"/>
+<text x="1392" y="607" style="font-size:11px;font-weight:400;fill:#334155;text-anchor:start;paint-order:stroke;stroke:#ffffff;stroke-width:6px;stroke-linejoin:round;">Spark</text>
+<path d="M 1270 670 L 1240 670" fill="none" stroke="#059669" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-green)"/>
+<text x="1255" y="659" style="font-size:10px;font-weight:400;fill:#334155;text-anchor:middle;paint-order:stroke;stroke:#ffffff;stroke-width:6px;stroke-linejoin:round;">S3</text>
+<path d="M 1380 750 L 1380 770 L 800 770 L 800 750" fill="none" stroke="#059669" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-green)"/>
+<text x="1080" y="762" style="font-size:11px;font-weight:400;fill:#334155;text-anchor:middle;paint-order:stroke;stroke:#ffffff;stroke-width:6px;stroke-linejoin:round;">JDBC / DuckDB</text>
+<path d="M 700 800 L 700 750" fill="none" stroke="#0d9488" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-teal)"/>
+<text x="710" y="783" style="font-size:11px;font-weight:400;fill:#334155;text-anchor:start;paint-order:stroke;stroke:#ffffff;stroke-width:6px;stroke-linejoin:round;">BI-запросы</text>
+<text x="55" y="955" style="font-size:12px;font-weight:400;fill:#475569;text-anchor:start;">Проброшенные на хост порты: Airflow 8080  •  Spark Master 7077, 8081  •  Spark Worker 8082  •  Jupyter 8888  •  MinIO 9000, 9001  •  Metabase 3000  •  DWH PostgreSQL 5433</text>
+<text x="55" y="1004" style="font-size:14px;font-weight:700;fill:#334155;text-anchor:start;">Легенда:</text>
+<path d="M 150 1000 L 198 1000" fill="none" stroke="#475569" stroke-width="2.4" marker-end="url(#arrow-gray)"/>
+<text x="208" y="1004" style="font-size:12px;font-weight:400;fill:#475569;text-anchor:start;">metadata / control</text>
+<path d="M 390 1000 L 438 1000" fill="none" stroke="#ea580c" stroke-width="2.4" marker-end="url(#arrow-orange)"/>
+<text x="448" y="1004" style="font-size:12px;font-weight:400;fill:#475569;text-anchor:start;">Celery</text>
+<path d="M 530 1000 L 578 1000" fill="none" stroke="#7c3aed" stroke-width="2.4" marker-end="url(#arrow-purple)"/>
+<text x="588" y="1004" style="font-size:12px;font-weight:400;fill:#475569;text-anchor:start;">Spark RPC / SparkSubmit</text>
+<path d="M 790 1000 L 838 1000" fill="none" stroke="#059669" stroke-width="2.4" marker-end="url(#arrow-green)"/>
+<text x="848" y="1004" style="font-size:12px;font-weight:400;fill:#475569;text-anchor:start;">данные: S3 / DWH</text>
+<path d="M 1010 1000 L 1058 1000" fill="none" stroke="#0d9488" stroke-width="2.4" marker-end="url(#arrow-teal)"/>
+<text x="1068" y="1004" style="font-size:12px;font-weight:400;fill:#475569;text-anchor:start;">BI</text>
+<rect x="55" y="1030" width="1490" height="52" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="72" y="1052" style="font-size:11.5px;font-weight:400;fill:#475569;text-anchor:start;">Примечания: Metabase читает DWH как источник данных (настраивается в UI); его собственная БД — файл в /metabase-data. depends_on: postgres не задаёт подключение к данным.</text>
+<text x="72" y="1070" style="font-size:11.5px;font-weight:400;fill:#475569;text-anchor:start;">Airflow-образ содержит Spark 3.5.6 (client mode); Spark-образ содержит те же jar-ы (Kafka, Iceberg, S3A). spark-network — дополнительная bridge-сеть для Spark master/worker.</text>
+</svg>

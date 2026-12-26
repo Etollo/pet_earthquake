@@ -10,7 +10,7 @@ RUN apt-get update && apt-get install -y \
 ARG SPARK_VERSION=3.5.6
 RUN set -eux; \
     curl -fSL --connect-timeout 20 --max-time 900 --retry 5 --retry-connrefused \
-    -o /tmp/spark.tgz "https://downloads.apache.org/spark/spark-${SPARK_VERSION}/spark-${SPARK_VERSION}-bin-hadoop3.tgz"; \
+    -o /tmp/spark.tgz "https://archive.apache.org/dist/spark/spark-${SPARK_VERSION}/spark-${SPARK_VERSION}-bin-hadoop3.tgz"; \
     tar -xzf /tmp/spark.tgz -C /opt; \
     mv "/opt/spark-${SPARK_VERSION}-bin-hadoop3" /opt/spark; \
     rm /tmp/spark.tgz
@@ -65,8 +65,7 @@ RUN mkdir -p /home/jovyan/work/data-engineering
 # RUN mkdir -p /home/jovyan/work/analytics
 
 USER root
-RUN chown -R jovyan:users /home/jovyan/.jupyter && \
-    chmod +x /usr/local/bin/start-jupyter.sh
+RUN chown -R jovyan:users /home/jovyan/.jupyter
 USER $NB_UID
 
 WORKDIR /home/jovyan/work
