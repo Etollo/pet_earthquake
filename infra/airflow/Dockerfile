@@ -37,3 +37,5 @@ RUN set -eux; \
     chown -R 50000:0 "${SPARK_HOME}"
 
 USER 50000
+
+RUN pip install --no-cache-dir pytest

@@ -1,0 +1,10 @@
+layer: raw
+source: earthquake
+s3_bucket: earthquake
+s3_endpoint: minio:9000
+dwh_host: dwh-postgres
+dwh_port: 5432
+dwh_database: dwh
+dwh_user: dwh
+target_schema: ods
+target_table: fact_earthquake

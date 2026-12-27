@@ -1,0 +1,7 @@
+source_schema: ods
+source_table: fact_earthquake
+stg_schema: stg
+target_schema: dm
+target_table: fct_avg_day_earthquake
+tmp_table_prefix: tmp_fct_avg_day_earthquake_
+aggregation: avg(mag::float)

@@ -1,0 +1,7 @@
+source_schema: ods
+source_table: fact_earthquake
+stg_schema: stg
+target_schema: dm
+target_table: fct_count_day_earthquake
+tmp_table_prefix: tmp_fct_count_day_earthquake_
+aggregation: count(*)

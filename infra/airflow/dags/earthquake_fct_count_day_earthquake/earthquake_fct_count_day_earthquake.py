@@ -1,18 +1,16 @@
+from pathlib import Path
+
 import pendulum
 from airflow import DAG
 from airflow.operators.empty import EmptyOperator
 from airflow.providers.common.sql.operators.sql import SQLExecuteQueryOperator
 from airflow.sensors.external_task import ExternalTaskSensor
 
+from lib.utils.read_yaml import read_yaml
+
 # Конфигурация DAG
 OWNER = "ekharitonov"
 DAG_ID = "earthquake_fct_count_day_earthquake"
-
-# Используемые таблицы в DAG
-LAYER = "raw"
-SOURCE = "earthquake"
-SCHEMA = "dm"
-TARGET_TABLE = "fct_count_day_earthquake"
 
 # DWH
 PG_CONNECT = "dwh_postgres"
@@ -20,6 +18,8 @@ PG_CONNECT = "dwh_postgres"
 DESCRIPTION = """
 Витрина количества землетрясений
 """
+
+MAPPING = read_yaml(Path(__file__).resolve().parent / f"{DAG_ID}_mapping.yml")
 
 args = {
     "owner": OWNER,
@@ -36,6 +36,8 @@ with DAG(
     default_args=args,
     tags=["dm", "pg"],
     description=DESCRIPTION,
+    template_searchpath=["/opt/airflow/dags"],
+    params=MAPPING,
     concurrency=1,
     max_active_tasks=1,
     max_active_runs=1,
@@ -59,58 +61,35 @@ with DAG(
         task_id="drop_stg_table_before",
         conn_id=PG_CONNECT,
         autocommit=True,
-        sql=f"""
-        DROP TABLE IF EXISTS stg."tmp_{TARGET_TABLE}_{{{{ data_interval_start.format('YYYY-MM-DD') }}}}"
-        """,
+        sql=f"{DAG_ID}/sql/drop_stg_table.sql",
     )
 
     create_stg_table = SQLExecuteQueryOperator(
         task_id="create_stg_table",
         conn_id=PG_CONNECT,
         autocommit=True,
-        sql=f"""
-        CREATE TABLE stg."tmp_{TARGET_TABLE}_{{{{ data_interval_start.format('YYYY-MM-DD') }}}}" AS
-        SELECT
-            time::date AS date,
-            count(*)
-        FROM
-            ods.fact_earthquake
-        WHERE
-            time::date = '{{{{ data_interval_start.format('YYYY-MM-DD') }}}}'
-        GROUP BY 1
-        """,
+        sql=f"{DAG_ID}/sql/create_stg_table.sql",
     )
 
     drop_from_target_table = SQLExecuteQueryOperator(
         task_id="drop_from_target_table",
         conn_id=PG_CONNECT,
         autocommit=True,
-        sql=f"""
-        DELETE FROM {SCHEMA}.{TARGET_TABLE}
-        WHERE date IN
-        (
-            SELECT date FROM stg."tmp_{TARGET_TABLE}_{{{{ data_interval_start.format('YYYY-MM-DD') }}}}"
-        )
-        """,
+        sql=f"{DAG_ID}/sql/drop_from_target_table.sql",
     )
 
     insert_into_target_table = SQLExecuteQueryOperator(
         task_id="insert_into_target_table",
         conn_id=PG_CONNECT,
         autocommit=True,
-        sql=f"""
-        INSERT INTO {SCHEMA}.{TARGET_TABLE}
-        SELECT * FROM stg."tmp_{TARGET_TABLE}_{{{{ data_interval_start.format('YYYY-MM-DD') }}}}"
-        """,
+        sql=f"{DAG_ID}/sql/insert_into_target_table.sql",
     )
 
     drop_stg_table_after = SQLExecuteQueryOperator(
         task_id="drop_stg_table_after",
         conn_id=PG_CONNECT,
         autocommit=True,
-        sql=f"""
-        DROP TABLE IF EXISTS stg."tmp_{TARGET_TABLE}_{{{{ data_interval_start.format('YYYY-MM-DD') }}}}"
-        """,
+        sql=f"{DAG_ID}/sql/drop_stg_table.sql",
     )
 
     end = EmptyOperator(
